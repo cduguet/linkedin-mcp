@@ -59,6 +59,9 @@ ENV/
 env.bak/
 venv.bak/
 
+# Local multi-account state (per-instance SQLite DBs)
+state/
+
 # IDE
 .idea/
 .vscode/
