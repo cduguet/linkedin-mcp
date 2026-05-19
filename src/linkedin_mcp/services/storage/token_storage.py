@@ -8,6 +8,7 @@ Uses the `keyring` library to store OAuth tokens and cookies securely in:
 """
 
 import json
+import os
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Optional
@@ -18,7 +19,7 @@ import structlog
 logger = structlog.get_logger(__name__)
 
 # Service name for keyring
-SERVICE_NAME = "linkedin-mcp"
+SERVICE_NAME = os.environ.get("LINKEDIN_MCP_KEYRING_SERVICE", "linkedin-mcp")
 
 # Keys for different credential types
 OFFICIAL_TOKEN_KEY = "official_oauth_token"
